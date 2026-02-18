@@ -1,9 +1,8 @@
 #!/bin/bash
-#SBATCH --job-name=compute-weights
+#SBATCH --job-name=train-taxi
 #SBATCH --partition=GPU-l40s
 #SBATCH --mem 32G
 #SBATCH --time=8:00:00
-#SBATCH --array=0-0%16
 
 
 # When started with sbatch run_experiments.sh, this will create a *job* consisting of 80 *tasks*.
@@ -25,24 +24,6 @@
 # In the following example, I want to run 4 sets of experiments, each with 20 different seeds.
 # First, I define the names and parameters for each experiment:
 
-EXPERIMENT_NAMES=(
-"nn-training"
-)
-EXPERIMENT_PARAMS=(
-""
-)
-
-
-
-experiment_no=$(($SLURM_ARRAY_TASK_ID%${#EXPERIMENT_PARAMS[@]}))
-experiment_name=${EXPERIMENT_NAMES[${experiment_no}]}
-experiment_params=${EXPERIMENT_PARAMS[${experiment_no}]}
-seed=$(($SLURM_ARRAY_TASK_ID/${#EXPERIMENT_PARAMS[@]}))
-
-
-# Finally, I run the experiment with the appropriate parameters and write to an output file containing the experiment name and seed.
-# Note that slurm itself will also write the standard output and standard error to an .out file (but using job and task ids).
-
-python3 train_agent.py > ${experiment_name}.txt
+python3 train_agent.py > training_output.txt
 
 

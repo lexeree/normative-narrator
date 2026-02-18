@@ -11,6 +11,6 @@ if __name__=='__main__':
     env = TaxiEnv(storm_risk=True)
     print("env created")
     env.reset()
-    ql1 = QLearner(env, ntrain=10000000)
+    ql1 = QLearner(env, ntrain=1000000)
 
     ql1.train(save=True)
