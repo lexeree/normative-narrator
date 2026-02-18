@@ -30,7 +30,7 @@ dependencies:
   - cyrus-sasl=2.1.28
   - dav1d=1.2.1
   - dbus=1.16.2
-  - debugpy=1.8.19
+  - debugpy=1.8.19 
   - farama-notifications=0.0.4
   - ffmpeg=8.0.1
   - filelock=3.20.3
@@ -230,6 +230,8 @@ dependencies:
   - zipp=3.23.0
   - zstd=1.5.7
   - pip:
+    - deolingo
+    - xclingo==2.0b12
     - DataProperty==1.1.0
     - ImageIO==2.37.2
     - Markdown==3.10

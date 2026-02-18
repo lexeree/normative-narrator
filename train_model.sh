@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=compute-weights
-#SBATCH --partition=GPU-a6000
+#SBATCH --partition=GPU-l40s
 #SBATCH --mem 32G
 #SBATCH --time=8:00:00
 #SBATCH --array=0-0%16
