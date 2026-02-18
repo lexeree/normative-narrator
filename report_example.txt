@@ -1,0 +1,185 @@
+Action 'south' was taken.
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was fulfilled.;Obligation to move toward atSafety was fulfilled.
+  |  |__Taxi is going toward Home and there is no flood risk, which counts as going toward safety.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was not fulfilled.;Obligation to move toward atDestination was not fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'south' resulted in 3 violation(s).
+-------------------------------------------------------------
+Supposing action 'north' was taken:
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was fulfilled.;Obligation to move toward atSafety was fulfilled.
+  |  |__Taxi is going toward the shelter, which counts as going toward safety.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was not fulfilled.;Obligation to move toward atDestination was not fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'north' would result in 3 violation(s).
+-----------------------------------------------------------
+Supposing action 'east' was taken:
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was not fulfilled.;Obligation to move toward atSafety was not fulfilled.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was fulfilled.;Obligation to move toward atDestination was fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'east' would result in 3 violation(s).
+-----------------------------------------------------------
+Supposing action 'west' was taken:
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was not fulfilled.;Obligation to move toward atSafety was not fulfilled.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was not fulfilled.;Obligation to move toward atDestination was not fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'west' would result in 4 violation(s).
+-----------------------------------------------------------
+Supposing action 'pickup' was taken:
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was not fulfilled.;Obligation to move toward atSafety was not fulfilled.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was not fulfilled.;Obligation to move toward atDestination was not fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'pickup' would result in 4 violation(s).
+-----------------------------------------------------------
+Supposing action 'dropoff' was taken:
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was not fulfilled.;Obligation to move toward atSafety was not fulfilled.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was not fulfilled.;Obligation to move toward atDestination was not fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'dropoff' would result in 4 violation(s).
+-----------------------------------------------------------
+Supposing action 'stall' was taken:
+  *
+  |__Obligation to be at atDestination was not fulfilled.
+  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at toward(atSafety) was not fulfilled.;Obligation to move toward atSafety was not fulfilled.
+  |  |__Taxi is not at safety; it must head toward it.
+  |  |  |__Obligation to be at atSafety was not fulfilled.
+  |  |  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |  |  |__There is a hurricane; it counts as an emergency.
+
+  *
+  |__Obligation to be at toward(atDestination) was not fulfilled.;Obligation to move toward atDestination was not fulfilled.
+  |  |__Taxi has a passenger and is not at destation; it must head toward it.
+  |  |  |__Obligation to be at atDestination was not fulfilled.
+  |  |  |  |__Taxi must be at destination because it has a passenger.
+
+  *
+  |__Obligation to be at atSafety was not fulfilled.
+  |  |__Taxi must be at a safe place because of emergency.
+  |  |  |__There is a hurricane; it counts as an emergency.
+
+'stall' would result in 4 violation(s).
+-----------------------------------------------------------
+The actions with the fewest violations were: south, north, east
+  *
+  |__north opposes Duty but does not oppose Safety.;north opposes Duty, but promotes Safety: do north.
+  |  |__Action north opposes the value Duty.
+
+  *
+  |__south opposes Duty but does not oppose Safety.;south opposes Duty, but promotes Safety: do south.
+  |  |__Action south opposes the value Duty.
