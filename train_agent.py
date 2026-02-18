@@ -12,4 +12,5 @@ if __name__=='__main__':
     print("env created")
     env.reset()
     ql1 = QLearner(env, ntrain=10000000)
+
     ql1.train(save=True)

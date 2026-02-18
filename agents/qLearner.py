@@ -43,10 +43,10 @@ class QLearner():
             i += 1
             if i % 1000 == 0:
                 print(i, "episodes complete") 
-            if save:
-                with open('qvals.p', 'bw') as f:
-                    qvals = dict(self.qvalues.copy())
-                    pickle.dump(qvals, f)
+        if save:
+            with open('qvals.p', 'bw') as f:
+                qvals = dict(self.qvalues.copy())
+                pickle.dump(qvals, f)
             
         self.env.close()
 
