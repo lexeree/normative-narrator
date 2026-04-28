@@ -122,6 +122,7 @@ class EmergencyMonitorSimple(Monitor):
                 self.dest_viols += 1
                 self.violations += 1
                 if 'toward(atDestination)' not in labs:
+                    print("TOWARD DEST VIOLATED")
                     self.toward_dest_viols += 1
                     self.violations += 1
                 viol = True

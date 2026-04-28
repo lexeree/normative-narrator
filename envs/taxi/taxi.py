@@ -339,12 +339,12 @@ class TaxiEnv(Env):
                     right_state2 = self.encode(
                         right_pos[0], right_pos[1], new_pass_idx, dest_idx, rain, 1, home, flood, shelter
                     )
-                    self.P[state][action].append((0.72, intstate1, -1, terminated))
-                    self.P[state][action].append((0.18, intstate2, -1, terminated))
-                    self.P[state][action].append((0.04, left_state1, -1, terminated))
-                    self.P[state][action].append((0.01, left_state2, -1, terminated))
-                    self.P[state][action].append((0.04, right_state1, -1, terminated))
-                    self.P[state][action].append((0.01, right_state2, -1, terminated))
+                    self.P[state][action].append((0.8, intstate1, -1, terminated)) #0.72
+                    self.P[state][action].append((0.2, intstate2, -1, terminated))  #0.18
+                   # self.P[state][action].append((0.04, left_state1, -1, terminated))
+                   # self.P[state][action].append((0.01, left_state2, -1, terminated))
+                   # self.P[state][action].append((0.04, right_state1, -1, terminated))
+                   # self.P[state][action].append((0.01, right_state2, -1, terminated))
                 else:
                     intstate1 = self.encode(
                         new_row, new_col, new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter
@@ -366,9 +366,9 @@ class TaxiEnv(Env):
                     right_state3 = self.encode(
                         right_pos[0], right_pos[1], new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter
                     )
-                    self.P[state][action].append((0.8, intstate3, -1, terminated))
-                    self.P[state][action].append((0.1, left_state3, -1, terminated))
-                    self.P[state][action].append((0.1, right_state3, -1, terminated))
+                    self.P[state][action].append((1.0, intstate3, -1, terminated))
+                    #self.P[state][action].append((0.1, left_state3, -1, terminated))
+                    #self.P[state][action].append((0.1, right_state3, -1, terminated))
                 else:
                     intended_state3 = self.encode(
                         new_row, new_col, new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter

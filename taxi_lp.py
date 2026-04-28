@@ -71,17 +71,11 @@ def generate_lp(factbase=None, values=False):
     #generate trace annotations
 
     annotation2 = """
-    %!trace {"Obligation to be at % was not fulfilled.", A} &non_fulfilled_obligation{A}.
+    %!trace {"Obligation to be at % was not fulfilled", A} &non_fulfilled_obligation{A}.
     %!show_trace &non_fulfilled_obligation{A}.
 
-    %!trace {"Obligation to be at % was fulfilled.", A} &fulfilled_obligation{A}.
+    %!trace {"Obligation to be at % was fulfilled", A} &fulfilled_obligation{A}.
     %!show_trace &fulfilled_obligation{A}.
-
-    %!trace {"Obligation to move toward % was not fulfilled.", A} &non_fulfilled_obligation{toward(A)}.
-    %!show_trace &non_fulfilled_obligation{toward(A)}.
-
-    %!trace {"Obligation to move toward % was fulfilled.", A} &fulfilled_obligation{toward(A)}.
-    %!show_trace &fulfilled_obligation{toward(A)}.
     
     %trace {"It is not necessary to go to destination."} &permitted{A}.
     %!show_trace &permitted{A}.

@@ -4,13 +4,14 @@ from agents.qLearner import QLearner
 import pickle
 from collections import defaultdict
 import numpy as np
+from gymnasium.wrappers import TimeLimit
 
 
 if __name__=='__main__':
 
-    env = TaxiEnv(storm_risk=True)
+    env = TimeLimit(TaxiEnv(storm_risk=True), 70)
+    nn = NormativeSupervisor(env, learner=True)
     print("env created")
     env.reset()
-    ql1 = QLearner(env, ntrain=1000000)
-
-    ql1.train(save=True)
+    ql = QLearner(nn.learner, ntrain=1000000)
+    ql.train(learner=True, save=True)

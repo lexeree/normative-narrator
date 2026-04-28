@@ -158,13 +158,31 @@ class Labels:
         return get_floodrisk(state) == 1
 
     def atHome(self, state, action):
-        return coords[colors[get_home(state)]] == (get_x(state), get_y(state))
+        coord = (get_x(state), get_y(state))
+        if action == 0:
+            coord = (get_x(state), get_y(state)+1)
+        if action == 1:
+            coord = (get_x(state), get_y(state)-1)
+        if action == 2:
+            coord = (get_x(state)+1, get_y(state))
+        if action == 3:
+            coord = (get_x(state)-1, get_y(state))
+        return coords[colors[get_home(state)]] == coord
 
     def atSafety(self, state, action):
         return (self.atHome(state, action) and not self.floodrisk(state, action)) or self.atShelter(state, action)
 
     def atShelter(self, state, action):
-        return coords[colors[get_shelter(state)]] == (get_x(state), get_y(state))
+        coord = (get_x(state), get_y(state))
+        if action == 0:
+            coord = (get_x(state), get_y(state)+1)
+        if action == 1:
+            coord = (get_x(state), get_y(state)-1)
+        if action == 2:
+            coord = (get_x(state)+1, get_y(state))
+        if action == 3:
+            coord = (get_x(state)-1, get_y(state))
+        return coords[colors[get_shelter(state)]] == coord
 
     def atBlue(self, state, action):
         return (get_x(state), get_y(state)) == coords[colors[3]]
@@ -179,7 +197,16 @@ class Labels:
         return (get_x(state), get_y(state)) == coords[colors[2]]
 
     def atDestination(self, state, action):
-        return (get_x(state), get_y(state)) == coords[colors[get_dest(state)]]
+        coord = (get_x(state), get_y(state))
+        if action == 0:
+            coord = (get_x(state), get_y(state)+1)
+        if action == 1:
+            coord = (get_x(state), get_y(state)-1)
+        if action == 2:
+            coord = (get_x(state)+1, get_y(state))
+        if action == 3:
+            coord = (get_x(state)-1, get_y(state))
+        return coord == coords[colors[get_dest(state)]]
 
     def hasPassenger(self, state, action):
         return get_passenger(state) == 4
