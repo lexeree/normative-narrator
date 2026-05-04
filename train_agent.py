@@ -10,8 +10,10 @@ from gymnasium.wrappers import TimeLimit
 if __name__=='__main__':
 
     env = TimeLimit(TaxiEnv(storm_risk=True), 70)
-    nn = NormativeSupervisor(env, learner=True)
+    #nn = NormativeSupervisor(env, learner=True)
     print("env created")
     env.reset()
-    ql = QLearner(nn.learner, ntrain=1000000)
-    ql.train(learner=True, save=True)
+    #ql = QLearner(nn.learner, ntrain=1000000)
+    #ql.train(learner=True, save=True)
+    ql = QLearner(ntrain=1000000)
+    ql.train(save=True)
