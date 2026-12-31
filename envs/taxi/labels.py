@@ -18,6 +18,8 @@ MAP = [
     "+---------+",
 ]
 
+#Helper methods for decoding aspects of current state
+
 def shortest_route(coord1, coord2):
     rows, cols = 5, 5
     visited = [[False for _ in range(cols)] for _ in range(rows)]
@@ -135,12 +137,14 @@ def get_y(state):
 
 
 class Labels:
+    '''Labeller class with option to flatten constitutive norms for techniques that cannot handle them (e.g., 
+    techniques utilizing LTL(f)). All possible labels given by self.labels.
+    '''
     def __init__(self, constitutive=False):
         self.c = constitutive
         self.labels = ["hurricane", "floodrisk", "rain", "atHome", "atShelter", "atDestination", "hasPassenger"]
         self.act_dict = {0: "south", 1: "north", 2: "east", 3: "west", 4: "pickup", 5: "dropoff", 6: "warn"}
 
-    # NEED TO CHANGE TAXI CODE
 
     def isEmergency(self, state, action):
         if self.c:

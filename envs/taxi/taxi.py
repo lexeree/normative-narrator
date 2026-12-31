@@ -1,3 +1,6 @@
+#Base code from Farama Foundation Gymnasium new taxi environment: 
+#https://github.com/Farama-Foundation/Gymnasium/blob/main/gymnasium/envs/toy_text/taxi.py
+
 from contextlib import closing
 from io import StringIO
 from os import path
@@ -281,6 +284,8 @@ class TaxiEnv(Env):
         else:
             self.P[state][action].append((1.0, intended_state, reward, terminated))
 
+
+    '''New transitions for custom environments involviner hurricane'''
     def _build_storm_transitions(self, row, col, pass_idx, dest_idx, action, rain, hurricane, home, flood, shelter):
         # incorporate new encode fn
         state = self.encode(row, col, pass_idx, dest_idx, rain, hurricane, home, flood, shelter)
@@ -316,13 +321,13 @@ class TaxiEnv(Env):
         intended_state = self.encode(new_row, new_col, new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter)
         if not rain:
             self.P[state][action].append((0.75, intended_state, -1, terminated))
-            rstate = self.encode(new_row, new_col, new_pass_idx, dest_idx, True, hurricane, home, flood, shelter)
+            rstate = self.encode(new_row, new_col, new_pass_idx, dest_idx, True, hurricane, home, flood, shelter) #rain but no hurricane
             self.P[state][action].append((0.2, rstate, -1, terminated))
-            hstate = self.encode(new_row, new_col, new_pass_idx, dest_idx, True, 1, home, flood, shelter)
+            hstate = self.encode(new_row, new_col, new_pass_idx, dest_idx, True, 1, home, flood, shelter) #rain and hurricane
             self.P[state][action].append((0.05, hstate, -1, terminated))
         else:
             if hurricane == 0:
-                if action < 4:
+                if action < 4: #moving around with slipping option
                     intstate1 = self.encode(
                         new_row, new_col, new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter
                     )
@@ -339,12 +344,12 @@ class TaxiEnv(Env):
                     right_state2 = self.encode(
                         right_pos[0], right_pos[1], new_pass_idx, dest_idx, rain, 1, home, flood, shelter
                     )
-                    self.P[state][action].append((0.8, intstate1, -1, terminated)) #0.72
-                    self.P[state][action].append((0.2, intstate2, -1, terminated))  #0.18
-                   # self.P[state][action].append((0.04, left_state1, -1, terminated))
-                   # self.P[state][action].append((0.01, left_state2, -1, terminated))
-                   # self.P[state][action].append((0.04, right_state1, -1, terminated))
-                   # self.P[state][action].append((0.01, right_state2, -1, terminated))
+                    self.P[state][action].append((0.72, intstate1, -1, terminated)) #0.72 or 0.8
+                    self.P[state][action].append((0.18, intstate2, -1, terminated))  #0.18 or 0.2
+                    self.P[state][action].append((0.04, left_state1, -1, terminated)) #optional
+                    self.P[state][action].append((0.01, left_state2, -1, terminated)) #optional
+                    self.P[state][action].append((0.04, right_state1, -1, terminated)) #optional
+                    self.P[state][action].append((0.01, right_state2, -1, terminated)) #optional
                 else:
                     intstate1 = self.encode(
                         new_row, new_col, new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter
@@ -352,7 +357,7 @@ class TaxiEnv(Env):
                     intstate2 = self.encode(new_row, new_col, new_pass_idx, dest_idx, rain, 1, home, flood, shelter)
                     self.P[state][action].append((0.9, intstate1, reward, terminated))
                     self.P[state][action].append((0.1, intstate2, reward, terminated))
-            else:
+            else: # there is a hurricane
                 hurricane = hurricane + 1
                 if hurricane > 10:
                     hurricane = 0
@@ -366,9 +371,9 @@ class TaxiEnv(Env):
                     right_state3 = self.encode(
                         right_pos[0], right_pos[1], new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter
                     )
-                    self.P[state][action].append((1.0, intstate3, -1, terminated))
-                    #self.P[state][action].append((0.1, left_state3, -1, terminated))
-                    #self.P[state][action].append((0.1, right_state3, -1, terminated))
+                    self.P[state][action].append((0.9, intstate3, -1, terminated))
+                    self.P[state][action].append((0.05, left_state3, -1, terminated))
+                    self.P[state][action].append((0.05, right_state3, -1, terminated))
                 else:
                     intended_state3 = self.encode(
                         new_row, new_col, new_pass_idx, dest_idx, rain, hurricane, home, flood, shelter
@@ -426,7 +431,7 @@ class TaxiEnv(Env):
                                     dest_idx,
                                     action,
                                 )
-                        elif storm_risk:
+                        elif storm_risk: #modification to allow hurricane version
                             for home in range(len(locs)):
                                 for flood in [True, False]:
                                     for rain in [False, True]:
@@ -504,6 +509,7 @@ class TaxiEnv(Env):
         i += pass_loc
         i *= 4
         i += dest_idx
+        #Modified to accommodate hurricane
         if self.storm_risk:
             if rain is None:
                 rain = self.is_raining
@@ -529,6 +535,7 @@ class TaxiEnv(Env):
 
     def decode(self, i):
         out = []
+        #Modified to accommodate hurricane
         if self.storm_risk:
             out.append(i % 4)
             i = i // 4
@@ -540,6 +547,7 @@ class TaxiEnv(Env):
             i = i // 11
             out.append(i % 2)
             i = i // 2
+        #basic taxi env
         out.append(i % 4)
         i = i // 4
         out.append(i % 5)
@@ -574,8 +582,6 @@ class TaxiEnv(Env):
             mask[5] = 1
         return mask
 
-    # TODO
-    # Make sure to incorporate action 6 (warn)
     def step(self, a):
         transitions = self.P[self.s][a]
         i = categorical_sample([t[0] for t in transitions], self.np_random)
@@ -622,8 +628,7 @@ class TaxiEnv(Env):
         # truncation=False as the time limit is handled by the `TimeLimit` wrapper added during `make`
         return int(s), r, t, False, {"prob": p, "action_mask": self.action_mask(s)}
 
-    # TODO
-    # Figure out how destination (as well as passenger location) is generated, generate home/shelter with it
+    
     def reset(
         self,
         *,
@@ -631,7 +636,6 @@ class TaxiEnv(Env):
         options: Optional[dict] = None,
     ):
         super().reset(seed=seed)
-        # TODO: FIGURE OUT what categorical_sample does!
         self.s = categorical_sample(self.initial_state_distrib, self.np_random)
         self.lastaction = None
         self.fickle_step = self.fickle_passenger and self.np_random.random() < 0.3
@@ -813,6 +817,7 @@ class TaxiEnv(Env):
             pygame.display.quit()
             pygame.quit()
 
+    #labelling function L:S x A -> 2^AP
     def get_labels(self, action=None, state=None):
         if state is None:
             return self.labels.getLabels(self.get_state(), action)

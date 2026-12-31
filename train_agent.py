@@ -1,5 +1,7 @@
+#Script to train vanilla Q-learning agent
+
 from envs.taxi.taxi import TaxiEnv
-from normative_supervisor import NormativeSupervisor, Reporter
+from normative_supervisor import NormativeNarrator, Reporter
 from agents.qLearner import QLearner
 import pickle
 from collections import defaultdict
@@ -14,6 +16,6 @@ if __name__=='__main__':
     print("env created")
     env.reset()
     #ql = QLearner(nn.learner, ntrain=1000000)
-    #ql.train(learner=True, save=True)
-    ql = QLearner(ntrain=1000000)
-    ql.train(save=True)
+    #ql.train(learner=Trpyue, save=True)
+    ql = QLearner(env, ntrain=1000000)
+    ql.train(save='qvals')

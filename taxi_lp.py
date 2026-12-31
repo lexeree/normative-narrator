@@ -1,3 +1,5 @@
+#Script to generate basic logic program for the Emergency norm base of the Taxi environment.
+
 from language import *
 
 MAP = [

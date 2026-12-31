@@ -8,6 +8,8 @@ import random
 
 
 class NormMonitor():
+    '''Basic ASP-based monitor that takes state-action pairs and computes a violation count + list of violated 
+    obligations.'''
     def __init__(self, env, values=False):
         self.env = env
         self.stats = {}
@@ -38,6 +40,7 @@ class NormMonitor():
         viol_dict = {}
         v_asets = {}
         obl_dict = {}
+        #compute violation counts for each possible action.
         for act in range(self.env.action_space.n): 
             viol, aset, v_obls = self.count_violations(act, state)
             viol_dict[act] = viol
@@ -49,6 +52,9 @@ class NormMonitor():
     
 
 class Vetoer(Wrapper):
+    '''Wrapper for a gymnasium environment, which takes a monitor as defined above. It is essentially the Normative 
+    Supervisor from "A Normative Supervisor for Reinforcement Learning Agents" (CADE 2021), with the addition of
+    a value-based assessment in the case of more than one normatively optimal action.'''
     def __init__(self, monitor):
         super().__init__(monitor.env)
         self.monitor = monitor
@@ -59,6 +65,7 @@ class Vetoer(Wrapper):
         viol_dict, asets, _ = self.monitor.monitor(state)
         actions = [kv[0] for kv in viol_dict.items() if kv[1] == min(viol_dict.values())]
         #print(actions)
+        #Value based assessment in case of equal violation counts
         if len(actions) > 1 and self.monitor.values:
             nasets = {k: asets[k] for k in actions}
             print(nasets)
@@ -72,6 +79,7 @@ class Vetoer(Wrapper):
             print(acts)
             if len(acts) != 0:
                 actions = acts
+        #Correct action if not normatively optimal
         if action not in actions:
             if qvals is None:
                 action = random.choice(actions)
@@ -132,6 +140,8 @@ class Guide(Wrapper):
 
 #LEARNER (wrapper)
 class Learner(Wrapper):
+    '''Wrapper to accomodate norm-guided reinforcement learning from "Reinforcement Learning Guided by Provable 
+    Normative Compliance" (ICAART 2022).'''
     def __init__(self, monitor, viol_cost=1):
         super().__init__(monitor.env)
         self.monitor = monitor
@@ -147,6 +157,7 @@ class Learner(Wrapper):
         if action in good:
             reward = [0, rew]
         else:
+            #Give negative reward when the chosen action is not normatively optimal.
             reward = [-1*self.cost, rew]
         return observation, np.array(reward), terminated, truncated, info
 
@@ -191,7 +202,7 @@ class Reporter():
             nasets = {k: asets_all[k] for k in actions}
             #print(nasets)
             program = generate_meta_lp(nasets)
-            #print(program)
+            print(program)
             solver = XDeolingoSolver()
             solutionsm = solver.solve([program])
             solver = DeolingoSolver()
@@ -267,7 +278,7 @@ class Reporter():
 #Updatable set or norms [model as dict]
 #monitor, vetoer, learner, reporter
 
-class NormativeSupervisor():
+class NormativeNarrator():
     def __init__(self, env, vetoer=False, learner=False, explain=False, values=False):
         self.monitor = NormMonitor(env, values)
         if vetoer:

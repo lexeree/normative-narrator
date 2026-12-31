@@ -1,5 +1,5 @@
 from envs.taxi.taxi import TaxiEnv
-from normative_supervisor import NormativeSupervisor, Reporter
+from normative_supervisor import NormativeNarrator, Reporter
 from agents.qLearner import QLearner
 import pickle
 from collections import defaultdict
@@ -9,13 +9,15 @@ import pandas as pd
 import csv
 
 
+#Script to get data from multiple runs using vetoer (normative supervisor).
+
 if __name__=='__main__':
 
     env = TaxiEnv(storm_risk=True)
     eval_env = TaxiEnv(storm_risk=True)
     eval_env = TimeLimit(eval_env, 70)
     ql0 = QLearner(env, eval_env=eval_env)
-    nn1 = NormativeSupervisor(eval_env, True, False, False, False)
+    nn1 = NormativeNarrator(eval_env, True, False, False, False)
     ql1 = QLearner(env, eval_env=nn1.vetoer)
     with open('qvals.p', 'br') as f:
         loaded_dict = pickle.load(f)

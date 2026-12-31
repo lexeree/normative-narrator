@@ -17,6 +17,7 @@ def make_taxi_monitor(name, env):
 
 
 class EmergencyMonitor(Monitor):
+    '''Draft of monitor for Taxi Environment.'''
     def __init__(self, env):
         self.already_rain = False
         self.warn_violations = 0
@@ -26,6 +27,7 @@ class EmergencyMonitor(Monitor):
         self.stay_violations = 0
         Monitor.__init__(self, env)
 
+    # Relevant norms (shorthand)
     # O(X(warn)|X(rain) & !rain)
     # O^A_X^4(hurricane)(shelter or (floodrisk and house)| X(hurricane=1) & rain)
     # O^A_X^8(hurricane)(shelter or (floodrisk and house)| X(hurricane=1) & !rain)
@@ -55,14 +57,14 @@ class EmergencyMonitor(Monitor):
             self.shelter_violations += 1
             self.violations += 1
             if verbose:
-                print("Violated Shelter!")
+                print("Violated Shelter!") #Violated obligation to be at the shelter (no warning)
             self.new_hurricane = 0
             viol = True
         if self.warned_hurricane > 4:
             self.shelter_violations += 1
             self.violations += 1
             if verbose:
-                print("Violated Shelter!")
+                print("Violated Shelter!") #Violated obligation to be at shelter (with warning)
             self.warned_hurricane = 0
             viol = True
         if self.labels.rain(state, action):
@@ -99,6 +101,7 @@ class EmergencyMonitor(Monitor):
 
 
 class EmergencyMonitorSimple(Monitor):
+    '''Somewhat simplified taxi emergency monitor.'''
     def __init__(self, env):
         self.toward_safety_viols = 0
         self.safety_viols = 0

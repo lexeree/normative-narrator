@@ -2,6 +2,7 @@ from gymnasium.wrappers import *
 
 
 class Monitor:
+    '''Fairly abstract superclass for monitor wrappers which monitor violations of individual norms.'''
     def __init__(self, env, verbose=False):
         self.violations = 0
         self.env = env.unwrapped

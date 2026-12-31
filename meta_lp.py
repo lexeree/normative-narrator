@@ -1,4 +1,7 @@
 
+#'Meta logic program' for value-based explanation generation.
+
+
 from language import *
 
 MAP = [
